@@ -27,10 +27,10 @@ export class AuthService {
     });
   }
 
-  async signup(name: string, email: string, senha: string) {
-    const user = await this.users.create(name, email, senha);
-    const tokens = await this.issueTokens(user.id, user.email, user.tokenVersion);
-    return { user: this.publicUser(user), ...tokens };
+  async signup(nome: string, email: string, senha: string) {
+    const user = await this.users.create(nome, email, senha);
+    const tokens = await this.issueTokens(user.id, user.nome, user.email, user.tokenVersion);
+    return { ...this.publicUser(user), ...tokens };
   }
 
   async login(email: string, senha: string) {
@@ -38,8 +38,8 @@ export class AuthService {
     const ok = await bcrypt.compare(senha, user.senhaHash);
     if (!ok) throw new UnauthorizedException('Credenciais inválidas');
 
-    const tokens = await this.issueTokens(user.id, user.email, user.tokenVersion);
-    return { user: this.publicUser(user), ...tokens };
+    const tokens = await this.issueTokens(user.id, user.nome, user.email, user.tokenVersion);
+    return { ...this.publicUser(user), ...tokens };
   }
 
   async refresh(refreshToken: string) {
@@ -55,7 +55,7 @@ export class AuthService {
     if (!user) throw new UnauthorizedException('Usuário não existe');
     if (user.tokenVersion !== payload.tv) throw new UnauthorizedException('Token revogado');
 
-    return this.issueTokens(user.id, user.email, user.tokenVersion);
+    return this.issueTokens(user.id, user.nome, user.email, user.tokenVersion);
   }
 
   async logoutAll(userId: number) {
@@ -65,7 +65,7 @@ export class AuthService {
     });
   }
 
-  private async issueTokens(sub: number, email: string, tv: number) {
+  private async issueTokens(sub: number, nome: string, email: string, tv: number) {
     const payload: JwtPayload = { sub, email, tv };
     const [accessToken, refreshToken] = await Promise.all([
       this.signAccess(payload),
@@ -75,7 +75,7 @@ export class AuthService {
   }
 
   private publicUser(user: any) {
-    const { id, name, email, role, createdAt, updatedAt } = user;
-    return { id, name, email, role, createdAt, updatedAt };
+    const { id, nome, email, role, createdAt, updatedAt } = user;
+    return { id, nome, email, role, createdAt, updatedAt };
   }
 }

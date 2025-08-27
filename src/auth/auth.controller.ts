@@ -13,7 +13,7 @@ export class AuthController {
 
   @Post('signup')
   async signup(@Body() dto: SignupDto) {
-    return this.auth.signup(dto.name, dto.email, dto.senha);
+    return this.auth.signup(dto.nome, dto.email, dto.senha);
   }
 
   @Post('login')

@@ -14,7 +14,7 @@ async function main() {
     where: { email },
     update: {},
     create: {
-      name: 'Admin',
+      nome: 'Admin',
       email,
       senhaHash: senhaHash,
       role: 'ADMIN',

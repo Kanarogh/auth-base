@@ -17,7 +17,7 @@ import { JwtAccessGuard } from 'src/auth/guards/jwt.access.guard';
  // ou 'src/auth/guards/jwt-access.guard'
 
 class UpdateMeDto {
-  @IsOptional() @IsString() name?: string;
+  @IsOptional() @IsString() nome?: string;
 }
 
 @Controller('users')
@@ -30,8 +30,8 @@ export class UsersController {
     const userId = Number(req.user.sub); // 👈 garante number
     const user = await this.users.findById(userId);
     if (!user) throw new NotFoundException('Usuário não encontrado');
-    const { id, name, email, role, createdAt, updatedAt } = user;
-    return { user: { id, name, email, role, createdAt, updatedAt } };
+    const { id, nome, email, role, createdAt, updatedAt } = user;
+    return { user: { id, nome, email, role, createdAt, updatedAt } };
   }
 
   @UseGuards(JwtAccessGuard)
@@ -43,8 +43,8 @@ export class UsersController {
 
     const updated = await this.users['prisma'].user.update({
       where: { id: userId },
-      data: { name: dto.name ?? user.name },
-      select: { id: true, name: true, email: true, role: true, createdAt: true, updatedAt: true },
+      data: { nome: dto.nome ?? user.nome },
+      select: { id: true, nome: true, email: true, role: true, createdAt: true, updatedAt: true },
     });
     return { user: updated };
   }
@@ -58,7 +58,7 @@ export class UsersController {
 
     const user = await this.users.findById(id);
     if (!user) throw new NotFoundException('Usuário não encontrado');
-    const { name, email, role, createdAt, updatedAt } = user;
-    return { user: { id, name, email, role, createdAt, updatedAt } };
+    const { nome, email, role, createdAt, updatedAt } = user;
+    return { user: { id, nome, email, role, createdAt, updatedAt } };
   }
 }

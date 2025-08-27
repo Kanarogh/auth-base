@@ -6,11 +6,11 @@ import { PrismaService } from 'prisma/prisma.service';
 export class UsersService {
   constructor(private prisma: PrismaService) {}
 
-  async create(name: string, email: string, senha: string) {
+  async create(nome: string, email: string, senha: string) {
     const exists = await this.prisma.user.findUnique({ where: { email } });
     if (exists) throw new ConflictException('E-mail já cadastrado');
     const senhaHash = await bcrypt.hash(senha, 10);
-    return this.prisma.user.create({ data: { name, email, senhaHash } });
+    return this.prisma.user.create({ data: { nome, email, senhaHash } });
   }
 
   async findByEmailOrThrow(email: string) {
